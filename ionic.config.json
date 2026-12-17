@@ -1,0 +1,7 @@
+{
+  "name": "Uma Pretty Choice",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
