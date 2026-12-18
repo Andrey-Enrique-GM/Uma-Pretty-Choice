@@ -1,3 +1,4 @@
+import React, { useState } from 'react';
 import {
   IonContent,
   IonHeader,
@@ -5,12 +6,107 @@ import {
   IonTitle,
   IonToolbar,
 } from '@ionic/react';
+import { Racer } from '../types/uma';
 import { UMA_ROSTER } from '../data/umas';
-import { UmaSprite } from '../components/UmaSprite';
+import { Paddock } from '../components/Paddock';
+import { RaceTrack } from '../components/RaceTrack';
+import { Podium } from '../components/Podium';
 import './Home.css';
+
+type ScreenMode = 'paddock' | 'race' | 'podium';
 
 
 const Home: React.FC = () => {
+  const [mode, setMode] = useState<ScreenMode>('paddock');
+  const [racers, setRacers] = useState<Racer[]>([
+    {
+      optionText: 'Tacos',
+      uma: UMA_ROSTER[0],
+      position: 0,
+      finished: false,
+      state: 'idle',
+    },
+    {
+      optionText: 'Pizza',
+      uma: UMA_ROSTER[1],
+      position: 0,
+      finished: false,
+      state: 'idle',
+    },
+  ]);
+  const [winner, setWinner] = useState<Racer | null>(null);
+  const [raceKey, setRaceKey] = useState(0);
+
+  const resetPositions = (list: Racer[]): Racer[] =>
+    list.map((r) => ({
+      ...r,
+      position: 0,
+      finished: false,
+      finishTime: undefined,
+      isSpurting: false,
+      state: 'run',
+    }));
+
+  const handleAddOption = (text: string) => {
+    const nextUma = UMA_ROSTER[racers.length % UMA_ROSTER.length];
+    setRacers((prev) => [
+      ...prev,
+      {
+        optionText: text,
+        uma: nextUma,
+        position: 0,
+        finished: false,
+        state: 'idle',
+      },
+    ]);
+  };
+
+  const handleRemoveOption = (index: number) => {
+    setRacers((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const handleStartRace = () => {
+    setWinner(null);
+    setRacers((prev) => resetPositions(prev));
+    setRaceKey((k) => k + 1);
+    setMode('race');
+  };
+
+  const handleFinishRace = (raceWinner: Racer, finalRacers: Racer[]) => {
+    setWinner(raceWinner);
+    setRacers(finalRacers);
+    setMode('podium');
+  };
+
+  const handleEliminateAndRerun = () => {
+    if (!winner) return;
+    const remaining = racers.filter(
+      (r) => !(r.optionText === winner.optionText && r.uma.id === winner.uma.id)
+    );
+    if (remaining.length < 2) {
+      setRacers(remaining.map((r) => ({ ...r, position: 0, state: 'idle' })));
+      setMode('paddock');
+      return;
+    }
+    setWinner(null);
+    setRacers(resetPositions(remaining));
+    setRaceKey((k) => k + 1);
+    setMode('race');
+  };
+
+  const handleBackToPaddock = () => {
+    setRacers((prev) =>
+      prev.map((r) => ({
+        ...r,
+        position: 0,
+        finished: false,
+        isSpurting: false,
+        state: 'idle',
+      }))
+    );
+    setMode('paddock');
+  };
+
   return (
     <IonPage>
       <IonHeader>
@@ -19,22 +115,32 @@ const Home: React.FC = () => {
         </IonToolbar>
       </IonHeader>
       <IonContent fullscreen className="ion-padding">
-        <div
-          style={{
-            display: 'flex',
-            gap: '24px',
-            justifyContent: 'center',
-            alignItems: 'center',
-            paddingTop: '40px',
-          }}
-        >
-          {UMA_ROSTER.map((uma) => (
-            <div key={uma.id} style={{ textAlign: 'center' }}>
-              <UmaSprite uma={uma} state="run" size={120} fps={24} />
-              <p>{uma.name}</p>
-            </div>
-          ))}
-        </div>
+        {mode === 'paddock' && (
+          <Paddock
+            racers={racers}
+            onAddOption={handleAddOption}
+            onRemoveOption={handleRemoveOption}
+            onStartRace={handleStartRace}
+          />
+        )}
+
+        {mode === 'race' && (
+          <RaceTrack
+            key={raceKey}
+            initialRacers={racers}
+            onFinish={handleFinishRace}
+          />
+        )}
+
+        {mode === 'podium' && winner && (
+          <Podium
+            winner={winner}
+            canEliminateAndRerun={racers.length > 2}
+            onRerun={handleStartRace}
+            onEliminateAndRerun={handleEliminateAndRerun}
+            onBackToPaddock={handleBackToPaddock}
+          />
+        )}
       </IonContent>
     </IonPage>
   );
