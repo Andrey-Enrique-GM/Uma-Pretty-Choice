@@ -1,0 +1,11 @@
+﻿#-- Frame Counts --
+IDLE=340
+RUN=18
+RUNIDLE=138
+WIN=25
+LOSE=25
+
+#-- SpriteSheet Settings --
+WIDTH=350
+HEIGHT=350
+COLUMN=10
