@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Racer } from '../types/uma';
-import { stepRace } from '../utils/raceEngine';
+import { pickFairWinnerIndex, stepRace } from '../utils/raceEngine';
 import { UmaSprite } from './UmaSprite';
 
 
@@ -18,21 +18,27 @@ export const RaceTrack: React.FC<RaceTrackProps> = ({
   const [racers, setRacers] = useState<Racer[]>(initialRacers);
   const finishedRef = useRef(false);
 
+  // El ganador se decide UNA sola vez al iniciar la carrera, 100% al azar
+  const winnerIndexRef = useRef<number>(
+    pickFairWinnerIndex(initialRacers.length)
+  );
+
   useEffect(() => {
     const interval = setInterval(() => {
       if (finishedRef.current) return;
 
       setRacers((prev) => {
-        const next = stepRace(prev, 0.05);
-        const winner = next.find((r) => r.finished);
+        const next = stepRace(prev, winnerIndexRef.current, 0.05);
+        const winner = next[winnerIndexRef.current];
 
-        if (winner && !finishedRef.current) {
+        if (winner && winner.finished && !finishedRef.current) {
           finishedRef.current = true;
           clearInterval(interval);
 
-          const finalState = next.map((r) => ({
+          const finalState = next.map((r, idx) => ({
             ...r,
-            state: r === winner ? 'win' : 'lose',
+            finished: true,
+            state: idx === winnerIndexRef.current ? 'win' : 'lose',
           })) as Racer[];
 
           // Pequeña pausa para ver la celebración antes de ir al podio
@@ -58,7 +64,9 @@ export const RaceTrack: React.FC<RaceTrackProps> = ({
             borderRadius: 12,
             background:
               'linear-gradient(90deg, rgba(46,204,113,0.18) 0%, rgba(39,174,96,0.28) 100%)',
-            border: `2px solid ${racer.isSpurting ? '#f1c40f' : 'rgba(255,255,255,0.12)'}`,
+            border: `2px solid ${
+              racer.isSpurting ? '#f1c40f' : 'rgba(255,255,255,0.12)'
+            }`,
             overflow: 'hidden',
           }}
         >
