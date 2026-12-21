@@ -65,6 +65,20 @@ const Home: React.FC = () => {
     setRacers((prev) => prev.filter((_, i) => i !== index));
   };
 
+  const handleCycleUma = (index: number) => {
+    setRacers((prev) =>
+      prev.map((racer, i) => {
+        if (i !== index) return racer;
+        const currentIndex = UMA_ROSTER.findIndex((u) => u.id === racer.uma.id);
+        const nextIndex = (currentIndex + 1) % UMA_ROSTER.length;
+        return {
+          ...racer,
+          uma: UMA_ROSTER[nextIndex],
+        };
+      })
+    );
+  };
+
   const handleStartRace = () => {
     setWinner(null);
     setRacers((prev) => resetPositions(prev));
@@ -120,6 +134,7 @@ const Home: React.FC = () => {
             racers={racers}
             onAddOption={handleAddOption}
             onRemoveOption={handleRemoveOption}
+            onCycleUma={handleCycleUma}
             onStartRace={handleStartRace}
           />
         )}

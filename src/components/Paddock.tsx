@@ -18,6 +18,7 @@ interface PaddockProps {
   racers: Racer[];
   onAddOption: (text: string) => void;
   onRemoveOption: (index: number) => void;
+  onCycleUma: (index: number) => void;
   onStartRace: () => void;
 }
 
@@ -26,6 +27,7 @@ export const Paddock: React.FC<PaddockProps> = ({
   racers,
   onAddOption,
   onRemoveOption,
+  onCycleUma,
   onStartRace,
 }) => {
   const [text, setText] = useState('');
@@ -54,7 +56,18 @@ export const Paddock: React.FC<PaddockProps> = ({
       <IonList style={{ borderRadius: 12, marginBottom: 20 }}>
         {racers.map((racer, idx) => (
           <IonItem key={`${racer.optionText}-${idx}`}>
-            <div slot="start" style={{ marginRight: 8 }}>
+            <div
+              slot="start"
+              onClick={() => onCycleUma(idx)}
+              title="Toca para cambiar de Uma"
+              style={{
+                marginRight: 8,
+                cursor: 'pointer',
+                borderRadius: 12,
+                padding: 2,
+                transition: 'transform 0.1s ease',
+              }}
+            >
               <UmaSprite uma={racer.uma} state="idle" size={56} fps={24} />
             </div>
             <IonLabel>
