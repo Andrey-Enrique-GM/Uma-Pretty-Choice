@@ -20,4 +20,13 @@ export const UMA_ROSTER: UmaCharacter[] = [
     style: 'late',
     folder: 'Mambo',
   },
+
+  {
+    id: 'agnes-tachyon',
+    name: 'Agnes Tachyon',
+    color: '#9b59b6',
+    secondaryColor: '#f1c40f',
+    style: 'pace',
+    folder: 'Tachyon',
+  },
 ];
