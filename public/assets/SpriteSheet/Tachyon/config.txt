@@ -1,7 +1,6 @@
 ﻿#-- Frame Counts --
-IDLE=340
+IDLE=44
 RUN=18
-RUNIDLE=44
 WIN=189
 LOSE=30
 

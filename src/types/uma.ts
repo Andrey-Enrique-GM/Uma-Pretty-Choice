@@ -1,6 +1,6 @@
 export type RunningStyle = 'front' | 'pace' | 'late' | 'end';
 
-export type UmaAnimationState = 'idle' | 'run' | 'runIdle' | 'win' | 'lose';
+export type UmaAnimationState = 'idle' | 'run' | 'win' | 'lose';
 
 
 

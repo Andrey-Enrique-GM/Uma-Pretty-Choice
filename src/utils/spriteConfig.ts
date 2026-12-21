@@ -27,7 +27,6 @@ export function parseConfigTxt(folder: string, rawText: string): SpriteSheetConf
     frames: {
       idle: map['IDLE'] || 1,
       run: map['RUN'] || 1,
-      runIdle: map['RUNIDLE'] || 1,
       win: map['WIN'] || 1,
       lose: map['LOSE'] || 1,
     },
