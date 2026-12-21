@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { UmaAnimationState, UmaCharacter } from '../types/uma';
-
+import { SpriteSheetConfig, UmaAnimationState, UmaCharacter } from '../types/uma';
+import { loadSpriteConfig } from '../utils/spriteConfig';
 
 
 interface UmaSpriteProps {
   uma: UmaCharacter;
   state: UmaAnimationState;
-  size?: number;   // Tamaño visual en px
-  fps?: number;    // Velocidad de la animación
+  size?: number;
+  fps?: number;
 }
 
 
@@ -17,29 +17,60 @@ export const UmaSprite: React.FC<UmaSpriteProps> = ({
   size = 96,
   fps = 24,
 }) => {
+  const [config, setConfig] = useState<SpriteSheetConfig | null>(null);
   const [frame, setFrame] = useState(0);
 
-  const { folder, frameWidth, frameHeight, columns, frames } = uma.sprite;
-  const totalFrames = frames[state];
-  const rows = Math.ceil(totalFrames / columns);
+  // Cargar config.txt desde la carpeta de la Uma (usa caché automáticamente)
+  useEffect(() => {
+    let active = true;
+    loadSpriteConfig(uma.folder)
+      .then((loaded) => {
+        if (active) setConfig(loaded);
+      })
+      .catch((err) => console.error(err));
 
-  // Reiniciar al fotograma 0 si cambia el estado
+    return () => {
+      active = false;
+    };
+  }, [uma.folder]);
+
+  // Reiniciar al fotograma 0 si cambia el estado o el personaje
   useEffect(() => {
     setFrame(0);
   }, [state, uma.id]);
 
-  // Bucle de animación según los FPS
+  // Bucle de animación
   useEffect(() => {
+    if (!config) return;
+    const totalFrames = config.frames[state];
     const interval = setInterval(() => {
       setFrame((prev) => (prev + 1) % totalFrames);
     }, 1000 / fps);
 
     return () => clearInterval(interval);
-  }, [totalFrames, fps]);
+  }, [config, state, fps]);
 
-  // Calcular posición en la cuadrícula
-  const col = frame % columns;
-  const row = Math.floor(frame / columns);
+  // Mientras carga config.txt, reservamos el espacio exacto para que no salte el diseño
+  if (!config) {
+    return (
+      <div
+        style={{
+          width: `${size}px`,
+          height: `${size}px`,
+          flexShrink: 0,
+        }}
+      />
+    );
+  }
+
+  
+  const { folder, frameWidth, frameHeight, columns, frames } = config;
+  const totalFrames = frames[state];
+  const rows = Math.ceil(totalFrames / columns);
+
+  const safeFrame = frame % totalFrames;
+  const col = safeFrame % columns;
+  const row = Math.floor(safeFrame / columns);
 
   const posX = -col * frameWidth;
   const posY = -row * frameHeight;

@@ -19,7 +19,7 @@ export interface UmaCharacter {
   color: string;
   secondaryColor: string;
   style: RunningStyle;
-  sprite: SpriteSheetConfig;
+  folder: string; // Nombre exacto de la carpeta en public/assets/SpriteSheet/
 }
 
 

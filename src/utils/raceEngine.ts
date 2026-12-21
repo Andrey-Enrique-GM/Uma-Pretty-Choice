@@ -9,6 +9,7 @@ export function pickFairWinnerIndex(count: number): number {
   return Math.floor(Math.random() * count);
 }
 
+
 /**
  * Avanza la carrera de forma estética y emocionante,
  * garantizando que `winnerIndex` cruce la meta en 1er lugar

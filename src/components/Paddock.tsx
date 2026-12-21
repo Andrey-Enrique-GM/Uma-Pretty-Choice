@@ -42,7 +42,7 @@ export const Paddock: React.FC<PaddockProps> = ({
       <IonItem lines="full" style={{ borderRadius: 12, marginBottom: 16 }}>
         <IonInput
           value={text}
-          placeholder="Escribe una opción (ej. Tacos, Pizza...)"
+          placeholder="Escribe una opción"
           onIonInput={(e) => setText(e.detail.value ?? '')}
           onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
         />
@@ -92,10 +92,6 @@ export const Paddock: React.FC<PaddockProps> = ({
         <IonIcon icon={play} slot="start" />
         ¡Iniciar Carrera! ({racers.length})
       </IonButton>
-
-      <p style={{ textAlign: 'center', fontSize: 12, opacity: 0.6, marginTop: 12 }}>
-        Umas disponibles: {UMA_ROSTER.length} (se repiten automáticamente si agregas más opciones)
-      </p>
     </div>
   );
 };
