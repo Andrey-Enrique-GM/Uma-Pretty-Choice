@@ -3,6 +3,7 @@ import { IonButton, IonCard, IonCardContent, IonIcon } from '@ionic/react';
 import { arrowBack, refresh, trash, trophy } from 'ionicons/icons';
 import { Racer } from '../types/uma';
 import { UmaSprite } from './UmaSprite';
+import './Podium.css';
 
 
 
@@ -27,8 +28,9 @@ export const Podium: React.FC<PodiumProps> = ({
       <IonCard
         style={{
           borderRadius: 20,
-          border: `2px solid ${winner.uma.color}`,
-          background: 'rgba(255, 255, 255, 0.04)',
+          border: `3px solid ${winner.uma.color}`,
+          background: '#ffffff',
+          boxShadow: '0 4px 0 #d0dbc0',
           padding: '16px 8px',
         }}
       >
@@ -38,11 +40,11 @@ export const Podium: React.FC<PodiumProps> = ({
               display: 'inline-flex',
               alignItems: 'center',
               gap: 6,
-              background: '#f1c40f',
-              color: '#111',
+              background: '#ffbe26',
+              color: '#5b4336',
               padding: '4px 14px',
               borderRadius: 999,
-              fontWeight: 700,
+              fontWeight: 800,
               fontSize: 13,
               marginBottom: 12,
             }}
@@ -55,10 +57,10 @@ export const Podium: React.FC<PodiumProps> = ({
             <UmaSprite uma={winner.uma} state="win" size={140} fps={24} />
           </div>
 
-          <h1 style={{ fontSize: 28, fontWeight: 800, margin: '8px 0 4px' }}>
+          <h1 style={{ fontSize: 28, fontWeight: 900, color: '#5b4336', margin: '8px 0 4px' }}>
             {winner.optionText}
           </h1>
-          <p style={{ color: winner.uma.color, fontWeight: 600, margin: 0 }}>
+          <p style={{ color: winner.uma.color, fontWeight: 700, margin: 0 }}>
             Ganadora: {winner.uma.name}
           </p>
         </IonCardContent>

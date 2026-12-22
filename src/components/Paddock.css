@@ -1,0 +1,264 @@
+.paddock-container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 6px 2px 24px;
+}
+
+/* Barra separadora */
+.uma-section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #74cc18 0%, #9ce82e 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  margin: 14px 0 10px;
+  text-shadow: 0 1px 0 rgba(53, 114, 4, 0.7);
+  box-shadow: 0 2px 0 rgba(53, 114, 4, 0.25);
+}
+
+.uma-section-slashes {
+  font-style: italic;
+  font-weight: 900;
+  opacity: 0.9;
+  letter-spacing: 2px;
+}
+
+/* Input para agregar opciones */
+.uma-input-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 2px solid var(--uma-card-border);
+  border-radius: 16px;
+  padding: 6px 8px 6px 14px;
+  box-shadow: 0 3px 0 #d0dbc0;
+}
+
+.uma-input-field {
+  --color: var(--uma-text-brown);
+  --placeholder-color: #a89c94;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.uma-add-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 2px solid #ffffff;
+  background: linear-gradient(180deg, #4db8ff 0%, #1d8ee6 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 3px 0 #1262a3;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.uma-add-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #1262a3;
+}
+
+.uma-add-btn:disabled {
+  background: #cfd8c3;
+  box-shadow: 0 3px 0 #aeb9a0;
+  cursor: not-allowed;
+}
+
+/* Lista de tarjetas de corredoras */
+.uma-roster-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.uma-racer-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 2px solid var(--uma-card-border);
+  border-radius: 16px;
+  padding: 8px 12px 8px 8px;
+  box-shadow: 0 3px 0 #d0dbc0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Franja lateral de color del personaje */
+.uma-racer-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--card-accent, #67c411);
+}
+
+/* Avatar clicable con marco circular pastel */
+.uma-avatar-btn {
+  width: 64px;
+  height: 64px;
+  margin-left: 6px;
+  border-radius: 14px;
+  background: radial-gradient(circle, #ffffff 35%, #eef5e1 100%);
+  border: 2px solid var(--card-accent, #9ae829);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition: transform 0.1s ease;
+}
+
+.uma-avatar-btn:active {
+  transform: scale(0.92);
+}
+
+/* Pequeño indicador de "cambiar" en la esquina del avatar */
+.uma-swap-badge {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--uma-gold);
+  color: #5b4336;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.uma-racer-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.uma-option-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--uma-text-brown);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.uma-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.uma-name-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--uma-text-muted);
+}
+
+/* Badges de estilo de carrera */
+.uma-style-badge {
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: #ffffff;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.uma-style-front { background: #3b9eff; }
+.uma-style-pace  { background: #52c41a; }
+.uma-style-late  { background: #f59e0b; }
+.uma-style-end   { background: #f43f5e; }
+
+.uma-delete-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  background: #fff1f2;
+  color: #e11d48;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.uma-delete-btn:active {
+  background: #ffe4e6;
+  transform: scale(0.92);
+}
+
+/* Estado vacío */
+.uma-empty-card {
+  background: #ffffff;
+  border: 2px dashed var(--uma-card-border);
+  border-radius: 16px;
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--uma-text-muted);
+  font-weight: 700;
+}
+
+/* Botón principal de Iniciar Carrera estilo glossy 3D */
+.uma-start-btn {
+  width: 100%;
+  height: 58px;
+  border-radius: 18px;
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #a2f02b 0%, #63c20c 100%);
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  text-shadow: 0 2px 0 rgba(53, 114, 4, 0.85);
+  box-shadow: 0 5px 0 #3f8704, 0 8px 18px rgba(99, 194, 12, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.uma-start-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #3f8704, 0 3px 8px rgba(99, 194, 12, 0.25);
+}
+
+.uma-start-btn:disabled {
+  background: linear-gradient(180deg, #dbe2d2 0%, #bcc7b0 100%);
+  text-shadow: none;
+  color: #7c8770;
+  box-shadow: 0 5px 0 #9aa68e;
+  cursor: not-allowed;
+}
+
+.uma-hint-text {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--uma-text-muted);
+  margin-top: 14px;
+}

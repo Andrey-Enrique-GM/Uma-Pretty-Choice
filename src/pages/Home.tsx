@@ -124,11 +124,11 @@ const Home: React.FC = () => {
   return (
     <IonPage>
       <IonHeader>
-        <IonToolbar>
-          <IonTitle>Uma: Pretty Choice</IonTitle>
+        <IonToolbar className="uma-header-toolbar">
+          <IonTitle className="uma-header-title">Uma: Pretty Choice</IonTitle>
         </IonToolbar>
       </IonHeader>
-      <IonContent fullscreen className="ion-padding">
+      <IonContent fullscreen className="ion-padding uma-content-bg">
         {mode === 'paddock' && (
           <Paddock
             racers={racers}

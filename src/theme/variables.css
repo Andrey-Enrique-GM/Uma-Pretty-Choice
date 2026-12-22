@@ -1,2 +1,47 @@
-/* For information on how to create your own theme, please refer to:
-http://ionicframework.com/docs/theming/ */
+/* Paleta de colores UMA */
+:root {
+    color-scheme: light only;
+
+  --uma-green-top: #9ae829;
+  --uma-green-main: #67c411;
+  --uma-green-dark: #438f05;
+  --uma-bg-cream: #f8fbf2;
+  --uma-card-border: #d8e3c7;
+  --uma-text-brown: #5b4336;   /* El café oscuro cálido que usa el juego en lugar de negro puro */
+  --uma-text-muted: #8a786d;
+  --uma-pink: #ff5fa2;
+  --uma-gold: #ffbe26;
+
+  --ion-background-color: var(--uma-bg-cream);
+  --ion-text-color: var(--uma-text-brown);
+  --ion-font-family: 'Trebuchet MS', 'Rounded Mplus 1c', 'Nunito', sans-serif;
+}
+
+/* Barra superior */
+.uma-header-toolbar {
+  --background: linear-gradient(180deg, var(--uma-green-top) 0%, var(--uma-green-main) 100%);
+  --color: #ffffff;
+  --border-width: 0;
+  border-bottom: 4px solid var(--uma-green-dark);
+  box-shadow: 0 3px 8px rgba(67, 143, 5, 0.25);
+}
+
+.uma-header-title {
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 0 rgba(67, 143, 5, 0.85);
+}
+
+/* Fondo con patrón sutil */
+.uma-content-bg {
+  --background:
+    radial-gradient(circle at 20% 20%, rgba(154, 232, 41, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(255, 190, 38, 0.12) 0%, transparent 45%),
+    repeating-linear-gradient(
+      -45deg,
+      #f8fbf2,
+      #f8fbf2 16px,
+      #f1f7e6 16px,
+      #f1f7e6 32px
+    );
+}
