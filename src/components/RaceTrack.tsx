@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Racer } from '../types/uma';
-import { pickFairWinnerIndex, stepRace } from '../utils/raceEngine';
+import { createRacePlan, evaluateRaceAtTime, RacePlan } from '../utils/raceEngine';
 import { UmaSprite } from './UmaSprite';
 
 
@@ -17,40 +17,41 @@ export const RaceTrack: React.FC<RaceTrackProps> = ({
 }) => {
   const [racers, setRacers] = useState<Racer[]>(initialRacers);
   const finishedRef = useRef(false);
-
-  // El ganador se decide UNA sola vez al iniciar la carrera, 100% al azar
-  const winnerIndexRef = useRef<number>(
-    pickFairWinnerIndex(initialRacers.length)
-  );
+  const planRef = useRef<RacePlan>(createRacePlan(initialRacers.length));
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      if (finishedRef.current) return;
+    const startTime = performance.now();
+    let rafId = 0;
 
-      setRacers((prev) => {
-        const next = stepRace(prev, winnerIndexRef.current, 0.05);
-        const winner = next[winnerIndexRef.current];
+    const tick = (now: number) => {
+      const elapsedSeconds = (now - startTime) / 1000;
+      const next = evaluateRaceAtTime(initialRacers, planRef.current, elapsedSeconds);
+      setRacers(next);
 
-        if (winner && winner.finished && !finishedRef.current) {
-          finishedRef.current = true;
-          clearInterval(interval);
+      const winner = next[planRef.current.winnerIndex];
 
+      if (winner.finished && !finishedRef.current) {
+        finishedRef.current = true;
+        // Pequeña pausa para que las demás también sigan cruzando la meta
+        setTimeout(() => {
           const finalState = next.map((r, idx) => ({
             ...r,
-            finished: true,
-            state: idx === winnerIndexRef.current ? 'win' : 'lose',
+            state: idx === planRef.current.winnerIndex ? 'win' : 'lose',
           })) as Racer[];
+          onFinish(winner, finalState);
+        }, 1100);
+      }
 
-          // Pequeña pausa para ver la celebración antes de ir al podio
-          setTimeout(() => onFinish(winner, finalState), 1200);
-          return finalState;
-        }
-        return next;
-      });
-    }, 50);
+      // Seguir animando un poco después de que cruce la ganadora para que las demás no se congelen
+      const allFinished = next.every((r) => r.finished);
+      if (!allFinished) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
 
-    return () => clearInterval(interval);
-  }, [onFinish]);
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [initialRacers, onFinish]);
 
   return (
     <div style={{ padding: '12px 0' }}>
@@ -67,7 +68,11 @@ export const RaceTrack: React.FC<RaceTrackProps> = ({
             border: `2px solid ${
               racer.isSpurting ? '#f1c40f' : 'rgba(255,255,255,0.12)'
             }`,
+            boxShadow: racer.isSpurting
+              ? '0 0 12px rgba(241, 196, 15, 0.35)'
+              : 'none',
             overflow: 'hidden',
+            transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
           }}
         >
           {/* Línea de meta */}
@@ -84,7 +89,7 @@ export const RaceTrack: React.FC<RaceTrackProps> = ({
             }}
           />
 
-          {/* Etiqueta de la opción */}
+          {/* Etiqueta de la opción y estilo */}
           <div
             style={{
               position: 'absolute',
@@ -96,7 +101,10 @@ export const RaceTrack: React.FC<RaceTrackProps> = ({
               zIndex: 2,
             }}
           >
-            {racer.optionText}
+            {racer.optionText}{' '}
+            <span style={{ opacity: 0.65, fontSize: 10 }}>
+              ({racer.uma.style.toUpperCase()})
+            </span>
             {racer.isSpurting && ' 🔥'}
           </div>
 
@@ -106,7 +114,6 @@ export const RaceTrack: React.FC<RaceTrackProps> = ({
               position: 'absolute',
               bottom: 4,
               left: `calc(${racer.position}% - ${racer.position * 0.8}px)`,
-              transition: 'left 0.08s linear',
             }}
           >
             <UmaSprite uma={racer.uma} state={racer.state} size={74} fps={24} />
