@@ -1,0 +1,149 @@
+.race-wrapper {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 6px 2px 24px;
+}
+
+.race-board {
+  background: #ffffff;
+  border: 3px solid #d8e3c7;
+  border-radius: 20px;
+  padding: 10px;
+  box-shadow: 0 5px 0 #c5d4b0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Carril con césped */
+.race-lane {
+  position: relative;
+  height: 94px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  border: 2px solid #ffffff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 0 2px 0 #4d8f29;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    90deg,
+    #7bd44c 0px,
+    #7bd44c 28px,
+    #6ec63f 28px,
+    #6ec63f 56px
+  );
+  background-size: 56px 100%;
+  animation: turf-scroll 0.65s linear infinite;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.race-lane:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes turf-scroll {
+  from { background-position-x: 0px; }
+  to { background-position-x: -56px; }
+}
+
+/* Valla blanca superior del carril */
+.race-lane::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: linear-gradient(180deg, #ffffff 0%, #e6eedb 100%);
+  border-bottom: 2px solid #c2d1b2;
+  z-index: 1;
+}
+
+/* Efecto cuando la Uma activa su Last Spurt */
+.race-lane-spurting {
+  border-color: #ffd84d;
+  box-shadow: 0 0 14px rgba(255, 190, 38, 0.75), 0 2px 0 #b4690e;
+}
+
+/* Líneas de velocidad animadas durante el Spurt */
+.speed-lines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 10px,
+    rgba(255, 255, 255, 0.35) 10px,
+    rgba(255, 255, 255, 0.35) 12px
+  );
+  background-size: 200% 100%;
+  animation: spurt-flash 0.25s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes spurt-flash {
+  0% { opacity: 0.3; transform: translateX(0); }
+  50% { opacity: 0.85; transform: translateX(-18px); }
+  100% { opacity: 0.3; transform: translateX(-36px); }
+}
+
+/* Línea de meta a cuadros */
+.finish-line {
+  position: absolute;
+  right: 26px;
+  top: 7px;
+  bottom: 0;
+  width: 10px;
+  background-image:
+    linear-gradient(45deg, #2b211c 25%, transparent 25%),
+    linear-gradient(-45deg, #2b211c 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #2b211c 75%),
+    linear-gradient(-45deg, transparent 75%, #2b211c 75%);
+  background-size: 10px 10px;
+  background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+  background-color: #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #ffffff;
+  z-index: 2;
+}
+
+/* Cartelito superior izquierdo con opción y estilo */
+.lane-hud {
+  position: absolute;
+  left: 8px;
+  top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #d8e3c7;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #5b4336;
+  z-index: 4;
+  box-shadow: 0 2px 0 rgba(77, 143, 41, 0.25);
+}
+
+.spurt-pill {
+  background: linear-gradient(180deg, #ff9f1c 0%, #f43f5e 100%);
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 999px;
+  letter-spacing: 0.4px;
+  animation: pulse-spurt 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-spurt {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+.racer-sprite-wrap {
+  position: absolute;
+  bottom: 2px;
+  z-index: 3;
+  filter: drop-shadow(0 3px 2px rgba(34, 70, 14, 0.35));
+}

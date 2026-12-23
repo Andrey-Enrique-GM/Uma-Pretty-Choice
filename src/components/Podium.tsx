@@ -1,5 +1,5 @@
 import React from 'react';
-import { IonCard, IonCardContent, IonIcon } from '@ionic/react';
+import { IonIcon } from '@ionic/react';
 import { arrowBack, refresh, trash, trophy } from 'ionicons/icons';
 import { Racer } from '../types/uma';
 import { UmaSprite } from './UmaSprite';
@@ -15,6 +15,9 @@ interface PodiumProps {
   onBackToPaddock: () => void;
 }
 
+// Colores para el confeti
+const CONFETTI_COLORS = ['#ff5fa2', '#ffbe26', '#74cc18', '#3b9eff', '#9b59b6'];
+
 
 export const Podium: React.FC<PodiumProps> = ({
   winner,
@@ -24,49 +27,49 @@ export const Podium: React.FC<PodiumProps> = ({
   onBackToPaddock,
 }) => {
   return (
-    <div style={{ maxWidth: 460, margin: '0 auto', textAlign: 'center', paddingTop: 16 }}>
-      <IonCard
-        style={{
-          borderRadius: 20,
-          border: `3px solid ${winner.uma.color}`,
-          background: '#ffffff',
-          boxShadow: '0 4px 0 #d0dbc0',
-          padding: '16px 8px',
-        }}
-      >
-        <IonCardContent>
-          <div
+    <div className="podium-wrapper">
+      {/* Confeti ligero en CSS */}
+      <div className="confetti-layer" aria-hidden="true">
+        {Array.from({ length: 18 }).map((_, i) => (
+          <span
+            key={i}
+            className="confetti-piece"
             style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-              background: '#ffbe26',
-              color: '#5b4336',
-              padding: '4px 14px',
-              borderRadius: 999,
-              fontWeight: 800,
-              fontSize: 13,
-              marginBottom: 12,
+              left: `${(i * 19 + 5) % 100}%`,
+              backgroundColor: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+              animationDelay: `${(i % 6) * 0.45}s`,
+              animationDuration: `${2.6 + (i % 4) * 0.4}s`,
             }}
-          >
+          />
+        ))}
+      </div>
+
+      {/* Tarjeta de victoria con rayos giratorios */}
+      <div
+        className="podium-card"
+        style={{ '--winner-color': winner.uma.color } as React.CSSProperties}
+      >
+        <div className="podium-sunburst" />
+
+        <div className="podium-content">
+          <div className="podium-badge">
             <IonIcon icon={trophy} />
             1st PLACE
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'center', margin: '8px 0' }}>
-            <UmaSprite uma={winner.uma} state="win" size={140} fps={24} />
+          <div className="podium-sprite-box">
+            <UmaSprite uma={winner.uma} state="win" size={146} fps={24} />
           </div>
 
-          <h1 style={{ fontSize: 28, fontWeight: 900, color: '#5b4336', margin: '8px 0 4px' }}>
-            {winner.optionText}
-          </h1>
-          <p style={{ color: winner.uma.color, fontWeight: 700, margin: 0 }}>
+          <h1 className="podium-winner-option">{winner.optionText}</h1>
+          <p className="podium-winner-uma" style={{ color: winner.uma.color }}>
             Ganadora: {winner.uma.name}
           </p>
-        </IonCardContent>
-      </IonCard>
+        </div>
+      </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 22 }}>
+      {/* Botones glossy 3D */}
+      <div className="podium-actions">
         <button className="uma-btn-3d uma-btn-green" onClick={onRerun}>
           <IonIcon icon={refresh} />
           REPETIR CARRERA
