@@ -45,3 +45,99 @@
       #f1f7e6 32px
     );
 }
+
+
+/* =========================================
+   Botones Glossy 3D (Estilo Uma Musume)
+   ========================================= */
+.uma-btn-3d {
+  position: relative;
+  width: 100%;
+  height: 54px;
+  border-radius: 18px;
+  border: 3px solid #ffffff;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.1s ease;
+}
+
+/* Brillo superior glossy */
+.uma-btn-3d::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  right: 6px;
+  height: 44%;
+  border-radius: 12px 12px 50% 50% / 12px 12px 14px 14px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  pointer-events: none;
+}
+
+.uma-btn-3d:active:not(:disabled) {
+  transform: translateY(4px);
+}
+
+.uma-btn-3d:disabled {
+  background: linear-gradient(180deg, #dbe2d2 0%, #bcc7b0 100%) !important;
+  color: #7c8770 !important;
+  text-shadow: none !important;
+  box-shadow: 0 5px 0 #9aa68e !important;
+  cursor: not-allowed;
+}
+
+/* Variante Verde (Acción principal: Iniciar / Repetir) */
+.uma-btn-green {
+  background: linear-gradient(180deg, #a2f02b 0%, #63c20c 100%);
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(53, 114, 4, 0.85);
+  box-shadow: 0 5px 0 #3f8704, 0 8px 16px rgba(99, 194, 12, 0.3);
+}
+.uma-btn-green:active:not(:disabled) {
+  box-shadow: 0 1px 0 #3f8704, 0 3px 8px rgba(99, 194, 12, 0.25);
+}
+
+/* Variante Dorada (Eliminar ganadora y correr otra vez) */
+.uma-btn-gold {
+  background: linear-gradient(180deg, #ffd84d 0%, #f59e0b 100%);
+  color: #5b4336;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  box-shadow: 0 5px 0 #b4690e, 0 8px 16px rgba(245, 158, 11, 0.28);
+}
+.uma-btn-gold:active:not(:disabled) {
+  box-shadow: 0 1px 0 #b4690e, 0 3px 8px rgba(245, 158, 11, 0.2);
+}
+
+/* Variante Blanca (Volver al Paddock) */
+.uma-btn-white {
+  background: linear-gradient(180deg, #ffffff 0%, #eef4e5 100%);
+  color: #5b4336;
+  border-color: #d8e3c7;
+  text-shadow: none;
+  box-shadow: 0 5px 0 #c1cfb0, 0 6px 12px rgba(91, 67, 54, 0.1);
+}
+.uma-btn-white:active:not(:disabled) {
+  box-shadow: 0 1px 0 #c1cfb0;
+}
+
+/* Variante Azul (Agregar / Extras) */
+.uma-btn-blue {
+  background: linear-gradient(180deg, #5cc2ff 0%, #1d8ee6 100%);
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(18, 98, 163, 0.85);
+  box-shadow: 0 5px 0 #1262a3, 0 8px 16px rgba(29, 142, 230, 0.28);
+}
+.uma-btn-blue:active:not(:disabled) {
+  box-shadow: 0 1px 0 #1262a3;
+}

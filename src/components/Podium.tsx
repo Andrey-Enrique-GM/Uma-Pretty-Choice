@@ -1,5 +1,5 @@
 import React from 'react';
-import { IonButton, IonCard, IonCardContent, IonIcon } from '@ionic/react';
+import { IonCard, IonCardContent, IonIcon } from '@ionic/react';
 import { arrowBack, refresh, trash, trophy } from 'ionicons/icons';
 import { Racer } from '../types/uma';
 import { UmaSprite } from './UmaSprite';
@@ -66,27 +66,23 @@ export const Podium: React.FC<PodiumProps> = ({
         </IonCardContent>
       </IonCard>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 20 }}>
-        <IonButton expand="block" size="large" color="success" onClick={onRerun}>
-          <IonIcon icon={refresh} slot="start" />
-          Repetir carrera
-        </IonButton>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 22 }}>
+        <button className="uma-btn-3d uma-btn-green" onClick={onRerun}>
+          <IonIcon icon={refresh} />
+          REPETIR CARRERA
+        </button>
 
         {canEliminateAndRerun && (
-          <IonButton
-            expand="block"
-            color="warning"
-            onClick={onEliminateAndRerun}
-          >
-            <IonIcon icon={trash} slot="start" />
-            Eliminar ganadora y correr otra vez
-          </IonButton>
+          <button className="uma-btn-3d uma-btn-gold" onClick={onEliminateAndRerun}>
+            <IonIcon icon={trash} />
+            ELIMINAR GANADORA Y REPETIR
+          </button>
         )}
 
-        <IonButton expand="block" fill="outline" onClick={onBackToPaddock}>
-          <IonIcon icon={arrowBack} slot="start" />
-          Volver al Paddock
-        </IonButton>
+        <button className="uma-btn-3d uma-btn-white" onClick={onBackToPaddock}>
+          <IonIcon icon={arrowBack} />
+          VOLVER AL PADDOCK
+        </button>
       </div>
     </div>
   );
