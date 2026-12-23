@@ -30,18 +30,11 @@
     #6ec63f 28px,
     #6ec63f 56px
   );
-  background-size: 56px 100%;
-  animation: turf-scroll 0.65s linear infinite;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .race-lane:last-child {
   margin-bottom: 0;
-}
-
-@keyframes turf-scroll {
-  from { background-position-x: 0px; }
-  to { background-position-x: -56px; }
 }
 
 /* Valla blanca superior del carril */
@@ -92,17 +85,17 @@
   right: 26px;
   top: 7px;
   bottom: 0;
-  width: 10px;
+  width: 12px;
+  background-color: #ffffff;
   background-image:
     linear-gradient(45deg, #2b211c 25%, transparent 25%),
     linear-gradient(-45deg, #2b211c 25%, transparent 25%),
     linear-gradient(45deg, transparent 75%, #2b211c 75%),
     linear-gradient(-45deg, transparent 75%, #2b211c 75%);
-  background-size: 10px 10px;
-  background-position: 0 0, 0 5px, 5px -5px, -5px 0;
-  background-color: #ffffff;
-  border-left: 2px solid #ffffff;
-  border-right: 2px solid #ffffff;
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.85);
+  border-right: 1px solid rgba(255, 255, 255, 0.85);
   z-index: 2;
 }
 
@@ -125,14 +118,11 @@
   box-shadow: 0 2px 0 rgba(77, 143, 41, 0.25);
 }
 
-.spurt-pill {
-  background: linear-gradient(180deg, #ff9f1c 0%, #f43f5e 100%);
-  color: #ffffff;
-  font-size: 9px;
-  font-weight: 900;
-  padding: 1px 6px;
-  border-radius: 999px;
-  letter-spacing: 0.4px;
+/* Emoji de fuego */
+.spurt-fire {
+  font-size: 14px;
+  line-height: 1;
+  display: inline-block;
   animation: pulse-spurt 0.35s ease-in-out infinite alternate;
 }
 

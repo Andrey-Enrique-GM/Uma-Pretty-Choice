@@ -76,7 +76,7 @@ export const RaceTrack: React.FC<RaceTrackProps> = ({
               <span className={`uma-style-badge uma-style-${racer.uma.style}`}>
                 {racer.uma.style}
               </span>
-              {racer.isSpurting && <span className="spurt-pill">SPURT! 🔥</span>}
+              {racer.isSpurting && <span className="spurt-pill">🔥</span>}
             </div>
 
             <div
