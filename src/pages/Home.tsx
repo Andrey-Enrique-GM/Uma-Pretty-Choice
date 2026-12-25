@@ -11,6 +11,7 @@ import { UMA_ROSTER } from '../data/umas';
 import { Paddock } from '../components/Paddock';
 import { RaceTrack } from '../components/RaceTrack';
 import { Podium } from '../components/Podium';
+import { playUmaSound } from '../utils/soundPlayer';
 import './Home.css';
 
 type ScreenMode = 'paddock' | 'race' | 'podium';
@@ -71,9 +72,14 @@ const Home: React.FC = () => {
         if (i !== index) return racer;
         const currentIndex = UMA_ROSTER.findIndex((u) => u.id === racer.uma.id);
         const nextIndex = (currentIndex + 1) % UMA_ROSTER.length;
+        const nextUma = UMA_ROSTER[nextIndex];
+
+        // Reproducir sonido de selección de la nueva Uma
+        playUmaSound(nextUma.folder, 'select');
+
         return {
           ...racer,
-          uma: UMA_ROSTER[nextIndex],
+          uma: nextUma,
         };
       })
     );

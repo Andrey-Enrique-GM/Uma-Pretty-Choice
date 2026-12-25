@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Racer } from '../types/uma';
 import { createRacePlan, evaluateRaceAtTime, RacePlan } from '../utils/raceEngine';
 import { UmaSprite } from './UmaSprite';
+import { playUmaSound } from '../utils/soundPlayer';
 import './RaceTrack.css';
 
 
@@ -33,6 +34,7 @@ export const RaceTrack: React.FC<RaceTrackProps> = ({
 
       if (winner.finished && !finishedRef.current) {
         finishedRef.current = true;
+        playUmaSound(winner.uma.folder, 'win'); // Suena al cruzar la meta
         // Pequeña pausa para que las demás también sigan cruzando la meta
         setTimeout(() => {
           const finalState = next.map((r, idx) => ({
