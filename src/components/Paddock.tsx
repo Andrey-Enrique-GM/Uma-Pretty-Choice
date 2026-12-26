@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { IonIcon, IonInput } from '@ionic/react';
-import { add, play, swapHorizontal, trash } from 'ionicons/icons';
+import { add, bookmark, close, play, swapHorizontal, trash } from 'ionicons/icons';
 import { Racer } from '../types/uma';
 import { UMA_ROSTER } from '../data/umas';
+import { RacePreset } from '../utils/storage';
 import { UmaSprite } from './UmaSprite';
 import './Paddock.css';
 
@@ -10,21 +11,31 @@ import './Paddock.css';
 
 interface PaddockProps {
   racers: Racer[];
+  presets: RacePreset[];
   onAddOption: (text: string) => void;
   onRemoveOption: (index: number) => void;
   onCycleUma: (index: number) => void;
+  onSavePreset: (name: string) => void;
+  onLoadPreset: (preset: RacePreset) => void;
+  onDeletePreset: (id: string) => void;
   onStartRace: () => void;
 }
 
 
 export const Paddock: React.FC<PaddockProps> = ({
   racers,
+  presets,
   onAddOption,
   onRemoveOption,
   onCycleUma,
+  onSavePreset,
+  onLoadPreset,
+  onDeletePreset,
   onStartRace,
 }) => {
   const [text, setText] = useState('');
+  const [showSaveInput, setShowSaveInput] = useState(false);
+  const [presetName, setPresetName] = useState('');
 
   const handleAdd = () => {
     const trimmed = text.trim();
@@ -33,8 +44,47 @@ export const Paddock: React.FC<PaddockProps> = ({
     setText('');
   };
 
+  const handleConfirmSavePreset = () => {
+    const trimmed = presetName.trim();
+    if (!trimmed || racers.length < 2) return;
+    onSavePreset(trimmed);
+    setPresetName('');
+    setShowSaveInput(false);
+  };
+
   return (
     <div className="paddock-container">
+      {/* Sección: Presets / Listas guardadas */}
+      {presets.length > 0 && (
+        <>
+          <div className="uma-section-bar">
+            <span>Listas Guardadas</span>
+            <span className="uma-section-slashes">//</span>
+          </div>
+          <div className="presets-row">
+            {presets.map((preset) => (
+              <div
+                key={preset.id}
+                className="preset-chip"
+                onClick={() => onLoadPreset(preset)}
+              >
+                <span>{preset.name} ({preset.items.length})</span>
+                <button
+                  className="preset-chip-delete"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onDeletePreset(preset.id);
+                  }}
+                  aria-label={`Eliminar ${preset.name}`}
+                >
+                  <IonIcon icon={close} />
+                </button>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
       {/* Sección: Nueva opción */}
       <div className="uma-section-bar">
         <span>Agregar Opción</span>
@@ -110,7 +160,44 @@ export const Paddock: React.FC<PaddockProps> = ({
         )}
       </div>
 
-      {/* Botón principal */}
+      {/* Guardar como preset */}
+      {!showSaveInput ? (
+        <button
+          className="preset-save-btn"
+          disabled={racers.length < 2}
+          onClick={() => setShowSaveInput(true)}
+        >
+          <IonIcon icon={bookmark} />
+          Guardar esta lista como favorita
+        </button>
+      ) : (
+        <div className="uma-input-card" style={{ marginBottom: 12 }}>
+          <IonInput
+            className="uma-input-field"
+            value={presetName}
+            placeholder="Nombre (ej. ¿Qué cenar?)"
+            onIonInput={(e) => setPresetName(e.detail.value ?? '')}
+            onKeyDown={(e) => e.key === 'Enter' && handleConfirmSavePreset()}
+          />
+          <button
+            className="uma-add-btn"
+            onClick={handleConfirmSavePreset}
+            disabled={!presetName.trim()}
+            aria-label="Confirmar guardado"
+          >
+            <IonIcon icon={bookmark} />
+          </button>
+          <button
+            className="uma-delete-btn"
+            onClick={() => setShowSaveInput(false)}
+            aria-label="Cancelar"
+          >
+            <IonIcon icon={close} />
+          </button>
+        </div>
+      )}
+
+      {/* Botón principal glossy 3D */}
       <button
         className="uma-btn-3d uma-btn-green"
         disabled={racers.length < 2}

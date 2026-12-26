@@ -262,3 +262,85 @@
   color: var(--uma-text-muted);
   margin-top: 14px;
 }
+
+
+/* Sección de Presets / Listas Favoritas */
+.presets-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.preset-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 2px solid #d8e3c7;
+  border-radius: 999px;
+  padding: 5px 10px 5px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--uma-text-brown);
+  box-shadow: 0 2px 0 #d0dbc0;
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+
+.preset-chip:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.preset-chip-delete {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: #fff1f2;
+  color: #e11d48;
+  font-size: 12px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.preset-save-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.preset-save-btn {
+  width: 100%;
+  height: 40px;
+  border-radius: 12px;
+  border: 2px solid #ffffff;
+  background: linear-gradient(180deg, #ffe066 0%, #f59e0b 100%);
+  color: #5b4336;
+  font-size: 13px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 3px 0 #b4690e;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.preset-save-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #b4690e;
+}
+
+.preset-save-btn:disabled {
+  background: #dbe2d2;
+  color: #7c8770;
+  box-shadow: 0 3px 0 #9aa68e;
+  cursor: not-allowed;
+}

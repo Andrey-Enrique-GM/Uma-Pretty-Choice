@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   IonContent,
   IonHeader,
@@ -12,31 +12,61 @@ import { Paddock } from '../components/Paddock';
 import { RaceTrack } from '../components/RaceTrack';
 import { Podium } from '../components/Podium';
 import { playUmaSound } from '../utils/soundPlayer';
+import {
+  deserializeRacers,
+  loadCurrentList,
+  loadPresets,
+  RacePreset,
+  saveCurrentList,
+  savePresets,
+  serializeRacers,
+} from '../utils/storage';
 import './Home.css';
+
+
 
 type ScreenMode = 'paddock' | 'race' | 'podium';
 
 
+const DEFAULT_RACERS: Racer[] = [
+  {
+    optionText: 'Tacos',
+    uma: UMA_ROSTER[0],
+    position: 0,
+    finished: false,
+    state: 'idle',
+  },
+  {
+    optionText: 'Pizza',
+    uma: UMA_ROSTER[1],
+    position: 0,
+    finished: false,
+    state: 'idle',
+  },
+];
+
+
 const Home: React.FC = () => {
   const [mode, setMode] = useState<ScreenMode>('paddock');
-  const [racers, setRacers] = useState<Racer[]>([
-    {
-      optionText: 'Tacos',
-      uma: UMA_ROSTER[0],
-      position: 0,
-      finished: false,
-      state: 'idle',
-    },
-    {
-      optionText: 'Pizza',
-      uma: UMA_ROSTER[1],
-      position: 0,
-      finished: false,
-      state: 'idle',
-    },
-  ]);
+  const [racers, setRacers] = useState<Racer[]>(
+    () => loadCurrentList() || DEFAULT_RACERS
+  );
+  const [presets, setPresets] = useState<RacePreset[]>(() => loadPresets());
   const [winner, setWinner] = useState<Racer | null>(null);
   const [raceKey, setRaceKey] = useState(0);
+
+
+  // Auto-guardar la lista actual cada vez que cambie
+  useEffect(() => {
+    saveCurrentList(racers);
+  }, [racers]);
+
+
+  // Guardar presets cada vez que cambien
+  useEffect(() => {
+    savePresets(presets);
+  }, [presets]);
+
 
   const resetPositions = (list: Racer[]): Racer[] =>
     list.map((r) => ({
@@ -47,6 +77,7 @@ const Home: React.FC = () => {
       isSpurting: false,
       state: 'run',
     }));
+
 
   const handleAddOption = (text: string) => {
     const nextUma = UMA_ROSTER[racers.length % UMA_ROSTER.length];
@@ -62,9 +93,11 @@ const Home: React.FC = () => {
     ]);
   };
 
+
   const handleRemoveOption = (index: number) => {
     setRacers((prev) => prev.filter((_, i) => i !== index));
   };
+
 
   const handleCycleUma = (index: number) => {
     setRacers((prev) =>
@@ -85,6 +118,27 @@ const Home: React.FC = () => {
     );
   };
 
+
+  const handleSavePreset = (name: string) => {
+    const newPreset: RacePreset = {
+      id: Date.now().toString(),
+      name,
+      items: serializeRacers(racers),
+    };
+    setPresets((prev) => [...prev, newPreset]);
+  };
+
+
+  const handleLoadPreset = (preset: RacePreset) => {
+    setRacers(deserializeRacers(preset.items));
+  };
+
+
+  const handleDeletePreset = (id: string) => {
+    setPresets((prev) => prev.filter((p) => p.id !== id));
+  };
+
+
   const handleStartRace = () => {
     setWinner(null);
     setRacers((prev) => resetPositions(prev));
@@ -92,11 +146,13 @@ const Home: React.FC = () => {
     setMode('race');
   };
 
+
   const handleFinishRace = (raceWinner: Racer, finalRacers: Racer[]) => {
     setWinner(raceWinner);
     setRacers(finalRacers);
     setMode('podium');
   };
+
 
   const handleEliminateAndRerun = () => {
     if (!winner) return;
@@ -114,6 +170,7 @@ const Home: React.FC = () => {
     setMode('race');
   };
 
+
   const handleBackToPaddock = () => {
     setRacers((prev) =>
       prev.map((r) => ({
@@ -127,6 +184,8 @@ const Home: React.FC = () => {
     setMode('paddock');
   };
 
+
+  
   return (
     <IonPage>
       <IonHeader>
@@ -138,9 +197,13 @@ const Home: React.FC = () => {
         {mode === 'paddock' && (
           <Paddock
             racers={racers}
+            presets={presets}
             onAddOption={handleAddOption}
             onRemoveOption={handleRemoveOption}
             onCycleUma={handleCycleUma}
+            onSavePreset={handleSavePreset}
+            onLoadPreset={handleLoadPreset}
+            onDeletePreset={handleDeletePreset}
             onStartRace={handleStartRace}
           />
         )}
