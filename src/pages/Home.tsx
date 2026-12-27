@@ -12,6 +12,7 @@ import { Paddock } from '../components/Paddock';
 import { RaceTrack } from '../components/RaceTrack';
 import { Podium } from '../components/Podium';
 import { playUmaSound } from '../utils/soundPlayer';
+import { haptics } from '../utils/haptics';
 import {
   deserializeRacers,
   loadCurrentList,
@@ -80,6 +81,7 @@ const Home: React.FC = () => {
 
 
   const handleAddOption = (text: string) => {
+    haptics.light();
     const nextUma = UMA_ROSTER[racers.length % UMA_ROSTER.length];
     setRacers((prev) => [
       ...prev,
@@ -95,6 +97,7 @@ const Home: React.FC = () => {
 
 
   const handleRemoveOption = (index: number) => {
+    haptics.warning();
     setRacers((prev) => prev.filter((_, i) => i !== index));
   };
 
@@ -107,8 +110,9 @@ const Home: React.FC = () => {
         const nextIndex = (currentIndex + 1) % UMA_ROSTER.length;
         const nextUma = UMA_ROSTER[nextIndex];
 
-        // Reproducir sonido de selección de la nueva Uma
+        // Reproducir sonido y vibración ligera al cambiar de Uma
         playUmaSound(nextUma.folder, 'select');
+        haptics.light();
 
         return {
           ...racer,
@@ -120,6 +124,7 @@ const Home: React.FC = () => {
 
 
   const handleSavePreset = (name: string) => {
+    haptics.light();
     const newPreset: RacePreset = {
       id: Date.now().toString(),
       name,
@@ -130,16 +135,19 @@ const Home: React.FC = () => {
 
 
   const handleLoadPreset = (preset: RacePreset) => {
+    haptics.light();
     setRacers(deserializeRacers(preset.items));
   };
 
 
   const handleDeletePreset = (id: string) => {
+    haptics.warning();
     setPresets((prev) => prev.filter((p) => p.id !== id));
   };
 
 
   const handleStartRace = () => {
+    haptics.medium();
     setWinner(null);
     setRacers((prev) => resetPositions(prev));
     setRaceKey((k) => k + 1);
@@ -156,6 +164,7 @@ const Home: React.FC = () => {
 
   const handleEliminateAndRerun = () => {
     if (!winner) return;
+    haptics.warning();
     const remaining = racers.filter(
       (r) => !(r.optionText === winner.optionText && r.uma.id === winner.uma.id)
     );
@@ -172,6 +181,7 @@ const Home: React.FC = () => {
 
 
   const handleBackToPaddock = () => {
+    haptics.light();
     setRacers((prev) =>
       prev.map((r) => ({
         ...r,

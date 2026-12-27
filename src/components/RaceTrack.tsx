@@ -3,6 +3,7 @@ import { Racer } from '../types/uma';
 import { createRacePlan, evaluateRaceAtTime, RacePlan } from '../utils/raceEngine';
 import { UmaSprite } from './UmaSprite';
 import { playUmaSound } from '../utils/soundPlayer';
+import { haptics } from '../utils/haptics';
 import './RaceTrack.css';
 
 
@@ -19,6 +20,7 @@ export const RaceTrack: React.FC<RaceTrackProps> = ({
 }) => {
   const [racers, setRacers] = useState<Racer[]>(initialRacers);
   const finishedRef = useRef(false);
+  const spurtedRef = useRef<Set<number>>(new Set());
   const planRef = useRef<RacePlan>(createRacePlan(initialRacers.length));
 
   useEffect(() => {
@@ -30,11 +32,20 @@ export const RaceTrack: React.FC<RaceTrackProps> = ({
       const next = evaluateRaceAtTime(initialRacers, planRef.current, elapsedSeconds);
       setRacers(next);
 
+      // Vibración única cuando una Uma activa su Last Spurt
+      next.forEach((r, idx) => {
+        if (r.isSpurting && !spurtedRef.current.has(idx)) {
+          spurtedRef.current.add(idx);
+          haptics.light();
+        }
+      });
+
       const winner = next[planRef.current.winnerIndex];
 
       if (winner.finished && !finishedRef.current) {
         finishedRef.current = true;
         playUmaSound(winner.uma.folder, 'win'); // Suena al cruzar la meta
+        haptics.win(); // Vibración de celebración al cruzar la meta
         // Pequeña pausa para que las demás también sigan cruzando la meta
         setTimeout(() => {
           const finalState = next.map((r, idx) => ({
