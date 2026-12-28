@@ -1,8 +1,20 @@
 let currentAudio: HTMLAudioElement | null = null;
+let isMuted = false;
 
+
+
+export function setSoundMuted(muted: boolean) {
+  isMuted = muted;
+  if (muted && currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+  }
+}
 
 
 export function playUmaSound(folder: string, type: 'select' | 'win') {
+  if (isMuted) return;
+
   // Detener el audio anterior si todavía está sonando
   if (currentAudio) {
     currentAudio.pause();

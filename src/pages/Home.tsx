@@ -1,18 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import {
+  IonButtons,
   IonContent,
   IonHeader,
+  IonIcon,
   IonPage,
   IonTitle,
   IonToolbar,
 } from '@ionic/react';
+import { volumeHigh, volumeMute } from 'ionicons/icons';
 import { Racer } from '../types/uma';
 import { UMA_ROSTER } from '../data/umas';
 import { Paddock } from '../components/Paddock';
 import { RaceTrack } from '../components/RaceTrack';
 import { Podium } from '../components/Podium';
-import { playUmaSound } from '../utils/soundPlayer';
-import { haptics } from '../utils/haptics';
+import { playUmaSound, setSoundMuted } from '../utils/soundPlayer';
+import { haptics, setHapticsMuted } from '../utils/haptics';
 import {
   deserializeRacers,
   loadCurrentList,
@@ -55,6 +58,17 @@ const Home: React.FC = () => {
   const [presets, setPresets] = useState<RacePreset[]>(() => loadPresets());
   const [winner, setWinner] = useState<Racer | null>(null);
   const [raceKey, setRaceKey] = useState(0);
+  const [isMuted, setIsMuted] = useState<boolean>(
+    () => localStorage.getItem('uma_choice_muted') === 'true'
+  );
+
+
+  // Sincronizar audio, vibración y localStorage cada vez que cambie isMuted
+  useEffect(() => {
+    setSoundMuted(isMuted);
+    setHapticsMuted(isMuted);
+    localStorage.setItem('uma_choice_muted', String(isMuted));
+  }, [isMuted]);
 
 
   // Auto-guardar la lista actual cada vez que cambie
@@ -67,6 +81,17 @@ const Home: React.FC = () => {
   useEffect(() => {
     savePresets(presets);
   }, [presets]);
+
+
+  const handleToggleMute = () => {
+    const next = !isMuted;
+    setIsMuted(next);
+    // Si acabamos de reactivar el sonido, damos una vibración ligera de confirmación
+    if (!next) {
+      setHapticsMuted(false);
+      haptics.light();
+    }
+  };
 
 
   const resetPositions = (list: Racer[]): Racer[] =>
@@ -195,12 +220,22 @@ const Home: React.FC = () => {
   };
 
 
-  
+
   return (
     <IonPage>
       <IonHeader>
         <IonToolbar className="uma-header-toolbar">
           <IonTitle className="uma-header-title">Uma: Pretty Choice</IonTitle>
+          <IonButtons slot="end">
+            <button
+              className={`uma-mute-btn ${isMuted ? 'is-muted' : ''}`}
+              onClick={handleToggleMute}
+              aria-label={isMuted ? 'Activar sonido y vibración' : 'Silenciar todo'}
+              title={isMuted ? 'Activar sonido y vibración' : 'Silenciar todo'}
+            >
+              <IonIcon icon={isMuted ? volumeMute : volumeHigh} />
+            </button>
+          </IonButtons>
         </IonToolbar>
       </IonHeader>
       <IonContent fullscreen className="ion-padding uma-content-bg">
