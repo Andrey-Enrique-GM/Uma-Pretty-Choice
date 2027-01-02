@@ -14,6 +14,7 @@ interface PaddockProps {
   presets: RacePreset[];
   onAddOption: (text: string) => void;
   onRemoveOption: (index: number) => void;
+  onUpdateOption: (index: number, newText: string) => void;
   onCycleUma: (index: number) => void;
   onSavePreset: (name: string) => void;
   onLoadPreset: (preset: RacePreset) => void;
@@ -27,6 +28,7 @@ export const Paddock: React.FC<PaddockProps> = ({
   presets,
   onAddOption,
   onRemoveOption,
+  onUpdateOption,
   onCycleUma,
   onSavePreset,
   onLoadPreset,
@@ -36,6 +38,8 @@ export const Paddock: React.FC<PaddockProps> = ({
   const [text, setText] = useState('');
   const [showSaveInput, setShowSaveInput] = useState(false);
   const [presetName, setPresetName] = useState('');
+  const [editingIndex, setEditingIndex] = useState<number | null>(null);
+  const [editingValue, setEditingValue] = useState('');
 
   const handleAdd = () => {
     const trimmed = text.trim();
@@ -50,6 +54,19 @@ export const Paddock: React.FC<PaddockProps> = ({
     onSavePreset(trimmed);
     setPresetName('');
     setShowSaveInput(false);
+  };
+
+  const startEditing = (idx: number, currentText: string) => {
+    setEditingIndex(idx);
+    setEditingValue(currentText);
+  };
+
+  const commitEdit = (idx: number) => {
+    if (editingValue.trim()) {
+      onUpdateOption(idx, editingValue);
+    }
+    setEditingIndex(null);
+    setEditingValue('');
   };
 
   return (
@@ -118,7 +135,7 @@ export const Paddock: React.FC<PaddockProps> = ({
       <div className="uma-roster-list">
         {racers.map((racer, idx) => (
           <div
-            key={`${racer.optionText}-${idx}`}
+            key={`${idx}-${racer.uma.id}`}
             className="uma-racer-card"
             style={{ '--card-accent': racer.uma.color } as React.CSSProperties}
           >
@@ -134,7 +151,30 @@ export const Paddock: React.FC<PaddockProps> = ({
             </button>
 
             <div className="uma-racer-info">
-              <h2 className="uma-option-title">{racer.optionText}</h2>
+              {editingIndex === idx ? (
+                <input
+                  className="uma-option-edit-input"
+                  value={editingValue}
+                  autoFocus
+                  onChange={(e) => setEditingValue(e.target.value)}
+                  onBlur={() => commitEdit(idx)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') commitEdit(idx);
+                    if (e.key === 'Escape') {
+                      setEditingIndex(null);
+                      setEditingValue('');
+                    }
+                  }}
+                />
+              ) : (
+                <h2
+                  className="uma-option-title"
+                  onClick={() => startEditing(idx, racer.optionText)}
+                >
+                  {racer.optionText}
+                </h2>
+              )}
+
               <div className="uma-meta-row">
                 <span className="uma-name-text">{racer.uma.name}</span>
                 <span className={`uma-style-badge uma-style-${racer.uma.style}`}>

@@ -185,10 +185,21 @@
   text-transform: uppercase;
 }
 
-.uma-style-front { background: #3b9eff; }
-.uma-style-pace  { background: #52c41a; }
-.uma-style-late  { background: #f59e0b; }
-.uma-style-end   { background: #f43f5e; }
+.uma-style-front {
+  background: #3b9eff;
+}
+
+.uma-style-pace {
+  background: #52c41a;
+}
+
+.uma-style-late {
+  background: #f59e0b;
+}
+
+.uma-style-end {
+  background: #f43f5e;
+}
 
 .uma-delete-btn {
   width: 36px;
@@ -343,4 +354,23 @@
   color: #7c8770;
   box-shadow: 0 3px 0 #9aa68e;
   cursor: not-allowed;
+}
+
+
+.uma-option-title {
+  cursor: text;
+}
+
+.uma-option-edit-input {
+  width: 100%;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--uma-text-brown);
+  background: #f4f9ec;
+  border: 2px solid #9ae829;
+  border-radius: 8px;
+  padding: 2px 6px;
+  margin: -2px 0 2px -6px;
+  outline: none;
+  font-family: inherit;
 }

@@ -148,6 +148,18 @@ const Home: React.FC = () => {
   };
 
 
+  const handleUpdateOption = (index: number, newText: string) => {
+    const trimmed = newText.trim();
+    if (!trimmed) return;
+    haptics.light();
+    setRacers((prev) =>
+      prev.map((racer, i) =>
+        i === index ? { ...racer, optionText: trimmed } : racer
+      )
+    );
+  };
+
+
   const handleSavePreset = (name: string) => {
     haptics.light();
     const newPreset: RacePreset = {
@@ -245,6 +257,7 @@ const Home: React.FC = () => {
             presets={presets}
             onAddOption={handleAddOption}
             onRemoveOption={handleRemoveOption}
+            onUpdateOption={handleUpdateOption}
             onCycleUma={handleCycleUma}
             onSavePreset={handleSavePreset}
             onLoadPreset={handleLoadPreset}

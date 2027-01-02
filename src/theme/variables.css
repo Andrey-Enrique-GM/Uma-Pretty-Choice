@@ -1,13 +1,13 @@
 /* Paleta de colores UMA */
 :root {
-    color-scheme: light only;
+  color-scheme: light only;
 
   --uma-green-top: #9ae829;
   --uma-green-main: #67c411;
   --uma-green-dark: #438f05;
   --uma-bg-cream: #f8fbf2;
   --uma-card-border: #d8e3c7;
-  --uma-text-brown: #5b4336;   /* El café oscuro cálido que usa el juego en lugar de negro puro */
+  --uma-text-brown: #5b4336;
   --uma-text-muted: #8a786d;
   --uma-pink: #ff5fa2;
   --uma-gold: #ffbe26;
@@ -37,13 +37,11 @@
   --background:
     radial-gradient(circle at 20% 20%, rgba(154, 232, 41, 0.12) 0%, transparent 45%),
     radial-gradient(circle at 80% 80%, rgba(255, 190, 38, 0.12) 0%, transparent 45%),
-    repeating-linear-gradient(
-      -45deg,
+    repeating-linear-gradient(-45deg,
       #f8fbf2,
       #f8fbf2 16px,
       #f1f7e6 16px,
-      #f1f7e6 32px
-    );
+      #f1f7e6 32px);
 }
 
 
@@ -77,11 +75,9 @@
   right: 6px;
   height: 44%;
   border-radius: 12px 12px 50% 50% / 12px 12px 14px 14px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(255, 255, 255, 0.1) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 255, 255, 0.1) 100%);
   pointer-events: none;
 }
 
@@ -104,6 +100,7 @@
   text-shadow: 0 2px 0 rgba(53, 114, 4, 0.85);
   box-shadow: 0 5px 0 #3f8704, 0 8px 16px rgba(99, 194, 12, 0.3);
 }
+
 .uma-btn-green:active:not(:disabled) {
   box-shadow: 0 1px 0 #3f8704, 0 3px 8px rgba(99, 194, 12, 0.25);
 }
@@ -115,6 +112,7 @@
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
   box-shadow: 0 5px 0 #b4690e, 0 8px 16px rgba(245, 158, 11, 0.28);
 }
+
 .uma-btn-gold:active:not(:disabled) {
   box-shadow: 0 1px 0 #b4690e, 0 3px 8px rgba(245, 158, 11, 0.2);
 }
@@ -127,6 +125,7 @@
   text-shadow: none;
   box-shadow: 0 5px 0 #c1cfb0, 0 6px 12px rgba(91, 67, 54, 0.1);
 }
+
 .uma-btn-white:active:not(:disabled) {
   box-shadow: 0 1px 0 #c1cfb0;
 }
@@ -138,6 +137,7 @@
   text-shadow: 0 2px 0 rgba(18, 98, 163, 0.85);
   box-shadow: 0 5px 0 #1262a3, 0 8px 16px rgba(29, 142, 230, 0.28);
 }
+
 .uma-btn-blue:active:not(:disabled) {
   box-shadow: 0 1px 0 #1262a3;
 }
